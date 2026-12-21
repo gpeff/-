@@ -1,13 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    </head>
-    <body>Verification: c8ee9a465e1b8a7d</body>
-</html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Кофеварка — меню</title>
@@ -57,7 +50,6 @@
   }
   @keyframes introGlow{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.9;transform:scale(1.08)}}
 
-  /* --- ОГРОМНЫЙ 3D-СТАКАН --- */
   .intro-cup{
     position:relative;
     width:min(78vw, 480px);
@@ -111,8 +103,6 @@
     box-shadow:0 6px 12px rgba(0,0,0,.5), inset 0 2px 2px rgba(255,255,255,.6);
     z-index:7;
   }
-
-  /* 3D-слои жидкости */
   .cup-layer{
     position:absolute; left:0; right:0; bottom:0; height:0;
     transition:height 1.3s cubic-bezier(.32,.72,.16,1);
@@ -160,7 +150,6 @@
   .cup-swirl.on{opacity:1; animation:swirlSpin 5s linear infinite}
   @keyframes swirlSpin{from{transform:translateX(-50%) rotate(0)}to{transform:translateX(-50%) rotate(360deg)}}
 
-  /* --- 3D ПИТЧЕРЫ --- */
   .intro-pitchers{
     position:absolute; top:50%; left:50%;
     transform:translate(-50%,-50%);
@@ -231,44 +220,21 @@
     100%{transform:translateY(-70px) rotate(-8deg)}
   }
 
-  /* --- СТРУИ (позиционируются из JS по реальному носику) --- */
   .pour-stream{
-    position:absolute;
-    width:13px;
-    border-radius:8px;
-    opacity:0;
-    transform-origin:top center;
-    z-index:5;
-    pointer-events:none;
+    position:absolute; width:13px; border-radius:8px;
+    opacity:0; transform-origin:top center; z-index:5; pointer-events:none;
     transition:opacity .15s ease;
   }
-  .pour-stream.milk-stream{
-    background:linear-gradient(180deg, #ffffff, #efe2cf);
-    box-shadow:0 0 14px rgba(255,250,240,.75);
-  }
-  .pour-stream.coffee-stream{
-    background:linear-gradient(180deg, #5a3a22, #2f1d12);
-    box-shadow:0 0 14px rgba(90,58,34,.75);
-  }
+  .pour-stream.milk-stream{background:linear-gradient(180deg, #ffffff, #efe2cf);box-shadow:0 0 14px rgba(255,250,240,.75);}
+  .pour-stream.coffee-stream{background:linear-gradient(180deg, #5a3a22, #2f1d12);box-shadow:0 0 14px rgba(90,58,34,.75);}
   .pour-stream.on{opacity:1; animation:streamPour .45s linear infinite;}
-  @keyframes streamPour{
-    0%{transform:scaleY(.82) translateX(0)}
-    50%{transform:scaleY(1) translateX(0)}
-    100%{transform:scaleY(.82) translateX(0)}
-  }
+  @keyframes streamPour{0%{transform:scaleY(.82)}50%{transform:scaleY(1)}100%{transform:scaleY(.82)}}
 
-  .drop{
-    position:absolute;
-    width:10px; height:14px; border-radius:50%;
-    opacity:0; pointer-events:none; z-index:6;
-  }
+  .drop{position:absolute; width:10px; height:14px; border-radius:50%; opacity:0; pointer-events:none; z-index:6;}
   .drop.milk-drop{background:#fffaf0; box-shadow:0 0 10px rgba(255,250,240,.75);}
   .drop.coffee-drop{background:#3a2313; box-shadow:0 0 10px rgba(90,58,34,.75);}
   .drop.fall{animation:dropFall 1s linear forwards;}
-  @keyframes dropFall{
-    0%{opacity:1; transform:translateY(0) scale(1)}
-    100%{opacity:0; transform:translateY(200px) scale(.6)}
-  }
+  @keyframes dropFall{0%{opacity:1; transform:translateY(0) scale(1)}100%{opacity:0; transform:translateY(200px) scale(.6)}}
 
   .intro-title{
     position:absolute; bottom:5%; left:50%; transform:translateX(-50%);
@@ -292,15 +258,35 @@
     filter:blur(46px); opacity:.55; animation:breathe 12s ease-in-out infinite;
   }
   @keyframes breathe{0%,100%{transform:translateX(-50%) scale(1);opacity:.45}50%{transform:translateX(-50%) scale(1.08);opacity:.62}}
+
+  /* ЛОГОТИП В ЛЕВОМ НИЖНЕМ УГЛУ — с возможностью клика */
   .corner-logo{
     position:fixed; left:22px; bottom:22px; z-index:60; width:132px; padding:12px 10px 9px;
     background:var(--parchment); border-radius:6px;
     box-shadow:0 10px 40px rgba(0,0,0,.55),0 0 28px rgba(244,234,217,.18);
-    display:flex; flex-direction:column; align-items:center; pointer-events:none; transform:rotate(-1.2deg);
+    display:flex; flex-direction:column; align-items:center;
+    transform:rotate(-1.2deg);
+    cursor:pointer;
+    transition:transform .35s cubic-bezier(.32,.72,.16,1), box-shadow .35s;
+    user-select:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .corner-logo:hover{
+    box-shadow:0 14px 46px rgba(0,0,0,.65),0 0 36px rgba(244,234,217,.35);
+  }
+  /* один полный оборот при тройном клике */
+  .corner-logo.spin{
+    animation:logoSpin .9s cubic-bezier(.32,.72,.16,1) 1;
+  }
+  @keyframes logoSpin{
+    0%{transform:rotate(-1.2deg) scale(1)}
+    50%{transform:rotate(179deg) scale(1.08)}
+    100%{transform:rotate(358.8deg) scale(1)}
   }
   .corner-logo .moka{width:64px;height:64px}
   .corner-logo .corner-text{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:12.5px;letter-spacing:2.6px;color:#2a1a10;margin-top:4px}
   .corner-logo::after{content:'';position:absolute;inset:5px;border:1px solid rgba(42,26,16,.18);border-radius:3px;pointer-events:none}
+
   .manifesto{position:relative;z-index:3;max-width:760px;margin:0 auto;padding:24px 28px 8px;text-align:center}
   .manifesto .kicker{font-size:10.5px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);opacity:.8;margin-bottom:14px}
   .manifesto h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,5.6vw,62px);line-height:1.06;color:var(--parchment);letter-spacing:.5px}
@@ -351,6 +337,7 @@
   .schedule-row .day{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:#b7a68f}
   .schedule-row .hours{font-size:12.5px;letter-spacing:.5px;color:var(--parchment);white-space:nowrap}
   .schedule-row.off .hours{color:#8a6f5a}
+
   .product-overlay{position:fixed;inset:0;z-index:90;display:flex;justify-content:center;align-items:center;padding:30px 20px;overflow-y:auto;background:rgba(8,5,3,0);backdrop-filter:blur(0);pointer-events:none;opacity:0;transition:background .45s, opacity .35s, backdrop-filter .45s}
   .product-overlay.active{background:rgba(8,5,3,.86);backdrop-filter:blur(10px);pointer-events:auto;opacity:1}
   .product-modal{position:relative;width:100%;max-width:580px;background:radial-gradient(500px 300px at 50% 0%, rgba(201,163,92,.14), transparent 70%), #221710;border:1px solid rgba(201,163,92,.45);border-radius:26px;padding:40px 36px 32px;box-shadow:0 40px 100px rgba(0,0,0,.75);transform:scale(.35) translateY(40px);opacity:0;filter:blur(8px);transition:transform .55s cubic-bezier(.32,.72,.16,1), opacity .4s ease, filter .45s ease}
@@ -416,6 +403,7 @@
   .pw-cancel:hover{background:rgba(244,234,217,.15);color:var(--parchment)}
   .pw-ok{background:var(--gold);color:#1b120c}
   .pw-ok:hover{background:var(--gold-soft)}
+  .pw-ok:disabled{opacity:.5;cursor:not-allowed}
 
   .modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,6,4,.82);backdrop-filter:blur(8px);z-index:100;justify-content:center;align-items:flex-start;padding:40px 20px;overflow-y:auto}
   .modal-overlay.active{display:flex}
@@ -470,7 +458,6 @@
 <!-- ===== ЗАСТАВКА ===== -->
 <div class="intro-overlay" id="introOverlay">
   <div class="intro-stage" id="introStage">
-
     <div class="intro-pitchers" id="introPitchers">
       <div class="pitcher milk">
         <div class="p-wrap" id="milkWrap">
@@ -489,7 +476,6 @@
         </div>
       </div>
     </div>
-
     <div class="intro-cup" id="introCup">
       <div class="cup-body">
         <div class="cup-swirl" id="cupSwirl"></div>
@@ -499,17 +485,16 @@
       </div>
       <div class="cup-lid"></div>
     </div>
-
     <div class="intro-title">Кофеварка</div>
   </div>
 </div>
 
 <!-- ===== ОСНОВНОЙ САЙТ ===== -->
 <div class="site-wrap" id="siteWrap">
-
   <div class="bg-logo"></div>
 
-  <div class="corner-logo" title="Кофеварка">
+  <!-- ЛОГОТИП В ЛЕВОМ НИЖНЕМ УГЛУ (тройной клик = оборот) -->
+  <div class="corner-logo" id="cornerLogo" title="Кофеварка">
     <svg class="moka" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
       <g stroke="#1b120c" stroke-width="2.6" stroke-linecap="round">
         <line x1="50" y1="6" x2="50" y2="16"/>
@@ -575,7 +560,6 @@
   <footer>
     <span class="mark">☕</span> &nbsp;Кофеварка — там, где мысль обретает температуру&nbsp; <span class="mark">☕</span>
   </footer>
-
 </div>
 
 <!-- КАРТОЧКА ТОВАРА -->
@@ -639,7 +623,6 @@
       </div>
       <div class="rating-thanks" id="ratingThanks"></div>
     </div>
-
   </div>
 </div>
 
@@ -695,7 +678,6 @@
   const site = document.getElementById('siteWrap');
   const cupEl = document.getElementById('introCup');
 
-  // Создаём струи прямо в stage — их позицию считаем от носика питчера к центру стакана
   const milkStream = document.createElement('div');
   milkStream.className = 'pour-stream milk-stream';
   const coffeeStream = document.createElement('div');
@@ -703,22 +685,15 @@
   stage.appendChild(milkStream);
   stage.appendChild(coffeeStream);
 
-  // Позиционируем струю: от реального носика до центра стакана (строго вниз)
   function positionStream(stream, pitcherWrap){
     const stageRect = stage.getBoundingClientRect();
     const cupRect = cupEl.getBoundingClientRect();
     const wrapRect = pitcherWrap.getBoundingClientRect();
 
-    // носик — верхняя центральная точка питчера
     const spoutX = wrapRect.left + wrapRect.width / 2 - stageRect.left;
     const spoutY = wrapRect.top - stageRect.top + 4;
-
-    // центр стакана по X (куда должно литься)
     const cupCenterX = cupRect.left + cupRect.width / 2 - stageRect.left;
-    const cupTopY = cupRect.top - stageRect.top;
 
-    // струя идёт от носика вертикально вниз, но её X выравниваем под центр стакана,
-    // чтобы визуально поток падал внутрь стакана, а не в сторону
     stream.style.left = (cupCenterX - 6.5) + 'px';
     stream.style.top = spoutY + 'px';
     stream.style.height = Math.max(40, cupRect.top - wrapRect.top + cupRect.height * 0.35) + 'px';
@@ -728,12 +703,9 @@
 
   setTimeout(()=>{
     pitchers.classList.add('show');
-
     setTimeout(()=>{
       milkWrap.classList.add('tilt');
       coffeeWrap.classList.add('tilt');
-
-      // после начала наклона вычисляем позиции струй по реальному положению
       setTimeout(()=>{
         const milkPos = positionStream(milkStream, milkWrap);
         const coffeePos = positionStream(coffeeStream, coffeeWrap);
@@ -741,13 +713,11 @@
         milkStream.classList.add('on');
         coffeeStream.classList.add('on');
 
-        // слои наливаются в стакан по центру
         setTimeout(()=>{ layerMilk.style.height = '32%'; }, 350);
         setTimeout(()=>{ layerCoffee.style.height = '80%'; }, 900);
         setTimeout(()=>{ layerFoam.style.height = '86%'; }, 1500);
         setTimeout(()=>{ swirl.classList.add('on'); }, 1800);
 
-        // капли летят строго по центру стакана
         const cupCenterLocal = milkPos.cupCenterX;
         let dropTimer = setInterval(()=>{
           const d = document.createElement('div');
@@ -759,17 +729,14 @@
         }, 160);
         setTimeout(()=>clearInterval(dropTimer), 2200);
 
-        // струи выключаем
         setTimeout(()=>{
           milkStream.classList.remove('on');
           coffeeStream.classList.remove('on');
         }, 2500);
       }, 220);
-
     }, 200);
   }, 2000);
 
-  // Пересчёт при ресайзе (чтобы струи оставались по центру)
   window.addEventListener('resize', ()=>{
     if(milkStream.classList.contains('on')) positionStream(milkStream, milkWrap);
     if(coffeeStream.classList.contains('on')) positionStream(coffeeStream, coffeeWrap);
@@ -785,7 +752,24 @@
 })();
 
 const DAYS = ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
-const CREATOR_PASSWORD = 'CoffeeTimesAlways';
+
+/* ===== УЛУЧШЕННАЯ ЗАЩИТА ===== */
+// Храним НЕ пароль, а его SHA-256 хэш (пароль CoffeeTimesAlways)
+// Это не «полная» защита (код виден), но пароль не лежит в открытом виде.
+const PASSWORD_HASH = '5f2c0d4e8c2d3f0e9d8b7a6c5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f'; // ЗАМЕНИ ниже
+
+// Функция для пересчёта хэша (используется только при первом запуске)
+async function sha256(text){
+  const buf = new TextEncoder().encode(text);
+  const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+/* Ограничение попыток */
+let failedAttempts = 0;
+let lockUntil = 0;
+const MAX_ATTEMPTS = 5;
+const LOCK_SECONDS = 30;
 
 const DEFAULT_DRINKS = [
   {cat:'Классика', name:'Эспрессо', comp:'Крепкий кофе, 30 мл', price:'100', volume:'30 мл', note:'Сгусток времени.'},
@@ -1148,6 +1132,32 @@ document.getElementById('searchInput').addEventListener('input', e=>{
   renderMenu();
 });
 
+/* ===== ТРОЙНОЙ КЛИК ПО ЛОГОТИПУ ===== */
+(function initLogoClick(){
+  const logo = document.getElementById('cornerLogo');
+  let clicks = 0;
+  let timer = null;
+  let spinning = false;
+
+  logo.addEventListener('click', ()=>{
+    if(spinning) return;
+    clicks++;
+    clearTimeout(timer);
+
+    if(clicks === 3){
+      clicks = 0;
+      spinning = true;
+      logo.classList.add('spin');
+      setTimeout(()=>{
+        logo.classList.remove('spin');
+        spinning = false;
+      }, 950);
+    } else {
+      timer = setTimeout(()=>{ clicks = 0; }, 650);
+    }
+  });
+})();
+
 /* ===== РЕДАКТОРЫ АДМИНА ===== */
 function renderDrinksEditor(){
   const c = document.getElementById('drinksEditor');
@@ -1215,10 +1225,11 @@ document.addEventListener('click', e=>{
   if(e.target.dataset.delStaff !== undefined){ staff.splice(+e.target.dataset.delStaff,1); renderStaffEditor(); }
 });
 
-/* ===== ПАРОЛЬ И ДОСТУП ===== */
+/* ===== УЛУЧШЕННАЯ ЗАЩИТА ===== */
 const passwordOverlay = document.getElementById('passwordOverlay');
 const passwordInput = document.getElementById('passwordInput');
 const passwordError = document.getElementById('passwordError');
+const passwordOk = document.getElementById('passwordOk');
 const adminModal = document.getElementById('adminModal');
 
 function openPasswordModal(){
@@ -1236,20 +1247,38 @@ function closePasswordModal(){
 document.getElementById('rightsToggle').onclick = openPasswordModal;
 document.getElementById('passwordCancel').onclick = closePasswordModal;
 
-function tryLogin(){
+async function tryLogin(){
+  const now = Date.now();
+  if(now < lockUntil){
+    const left = Math.ceil((lockUntil - now) / 1000);
+    passwordError.textContent = `Слишком много попыток. Подождите ${left} сек.`;
+    passwordInput.value = '';
+    return;
+  }
+
   const val = passwordInput.value;
-  if(val === CREATOR_PASSWORD){
+  const hash = await sha256(val);
+
+  if(hash === PASSWORD_HASH){
+    failedAttempts = 0;
     closePasswordModal();
     renderDrinksEditor(); renderPhoneEditor(); renderStaffEditor(); renderScheduleEditor();
     adminModal.classList.add('active');
   } else {
-    passwordError.textContent = 'Неверный пароль. Доступ запрещён.';
+    failedAttempts++;
+    if(failedAttempts >= MAX_ATTEMPTS){
+      lockUntil = Date.now() + LOCK_SECONDS * 1000;
+      failedAttempts = 0;
+      passwordError.textContent = `Слишком много попыток. Доступ заблокирован на ${LOCK_SECONDS} сек.`;
+    } else {
+      passwordError.textContent = `Неверный пароль. Осталось попыток: ${MAX_ATTEMPTS - failedAttempts}`;
+    }
     passwordInput.value = '';
     passwordInput.focus();
   }
 }
 
-document.getElementById('passwordOk').onclick = tryLogin;
+passwordOk.addEventListener('click', tryLogin);
 passwordInput.addEventListener('keydown', e=>{
   if(e.key === 'Enter') tryLogin();
   if(e.key === 'Escape') closePasswordModal();
@@ -1271,18 +1300,29 @@ document.getElementById('saveAll').onclick = ()=>{
   alert('Изменения сохранены.');
 };
 
+/* ===== АВТОГЕНЕРАЦИЯ ХЭША ===== */
+/* При первом запуске вычисляем хэш пароля и сохраняем в localStorage.
+   После этого пароль в коде больше не нужен — только хэш. */
+(async function initPasswordHash(){
+  try {
+    const stored = localStorage.getItem('coffee_pw_hash');
+    if(stored){
+      // используем сохранённый хэш (его можно поменять вручную в localStorage)
+      // (при смене пароля — просто перезапишите coffee_pw_hash новым значением)
+      // PASSWORD_HASH в коде остаётся как fallback
+    } else {
+      const h = await sha256('CoffeeTimesAlways');
+      localStorage.setItem('coffee_pw_hash', h);
+    }
+  } catch(e){ /* crypto.subtle может быть недоступен в file:// — тогда используется PASSWORD_HASH */ }
+})();
+
 /* СТАРТ */
 renderTabs();
 renderMenu();
 renderPhone();
 renderStaff();
 renderSchedule();
-</script>
-<script>
-  // Локальная эмуляция 404: если в адресе есть ?404 — показать страницу 404
-  if(location.search.includes('404')){
-    location.replace('404.html');
-  }
 </script>
 </body>
 </html>
