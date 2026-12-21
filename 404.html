@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Страница не найдена | Кофеварка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b120c; --parchment:#f4ead9; --gold:#c9a35c; --gold-soft:#e2c48a;
+    --muted:#a8947c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Manrope',sans-serif;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(201,163,92,.10), transparent 60%),
+      radial-gradient(900px 500px at 110% 110%, rgba(111,174,90,.08), transparent 60%),
+      var(--ink);
+    color:var(--parchment);
+    min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+    overflow:hidden;
+    line-height:1.6;
+  }
+  body::before{
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.35;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+
+  /* мягкое зелёное свечение */
+  .bg-glow{
+    position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:min(60vw,520px); aspect-ratio:1; border-radius:50%;
+    pointer-events:none; z-index:0;
+    background:radial-gradient(circle at 50% 45%, rgba(111,174,90,.4) 0%, rgba(111,174,90,.16) 38%, transparent 70%);
+    filter:blur(50px);
+    opacity:.5;
+    animation:breathe 10s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%,100%{transform:translate(-50%,-50%) scale(1); opacity:.4}
+    50%{transform:translate(-50%,-50%) scale(1.06); opacity:.6}
+  }
+
+  .wrap{
+    position:relative; z-index:2;
+    max-width:620px; width:100%;
+    text-align:center;
+    padding:20px;
+  }
+
+  /* стаканчик */
+  .cup{
+    width:120px; height:150px;
+    margin:0 auto 26px;
+    position:relative;
+    animation:floatCup 4s ease-in-out infinite;
+  }
+  @keyframes floatCup{
+    0%,100%{transform:translateY(0) rotate(-2deg)}
+    50%{transform:translateY(-10px) rotate(2deg)}
+  }
+  .cup-body{
+    position:absolute; left:0; right:0; bottom:0; height:120px;
+    border:3px solid rgba(244,234,217,.55);
+    border-top:none;
+    border-radius:8px 8px 26px 26px;
+    background:rgba(244,234,217,.04);
+    box-shadow:inset 0 0 24px rgba(0,0,0,.4), 0 10px 26px rgba(0,0,0,.5);
+    overflow:hidden;
+  }
+  .cup-body::before{
+    content:''; position:absolute; top:0; left:16%; width:12%;
+    height:100%;
+    background:linear-gradient(180deg, rgba(255,255,255,.22), transparent);
+    border-radius:6px;
+  }
+  .cup-fill{
+    position:absolute; left:0; right:0; bottom:0; height:60%;
+    background:linear-gradient(180deg, #d9b48a 0%, #b07d4f 35%, #6f4e37 100%);
+  }
+  .cup-fill::after{
+    content:''; position:absolute; left:0; right:0; top:-8px; height:14px;
+    background:radial-gradient(circle at 30% 60%, #fffaf0 0%, transparent 45%),
+               radial-gradient(circle at 65% 40%, #fffaf0 0%, transparent 40%),
+               linear-gradient(180deg, #fffaf0, #efe2cf);
+    border-radius:50% 50% 0 0;
+  }
+  .cup-lid{
+    position:absolute; left:-8px; right:-8px; top:-8px; height:10px;
+    background:rgba(244,234,217,.55);
+    border-radius:6px 6px 0 0;
+  }
+
+  .code{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:300;
+    font-size:clamp(90px, 22vw, 160px);
+    line-height:.9;
+    color:var(--gold-soft);
+    letter-spacing:-4px;
+    margin-bottom:6px;
+    text-shadow:0 0 40px rgba(201,163,92,.4);
+  }
+  .kicker{
+    font-size:10.5px; letter-spacing:4px; text-transform:uppercase;
+    color:var(--gold); opacity:.85;
+    margin-bottom:16px;
+  }
+  h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:400;
+    font-size:clamp(26px,4.4vw,40px);
+    line-height:1.15;
+    color:var(--parchment);
+    margin-bottom:16px;
+  }
+  h1 em{font-style:italic; color:var(--gold-soft)}
+  .sub{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:clamp(16px,2vw,19px);
+    color:#cbbba4;
+    line-height:1.6;
+    max-width:440px;
+    margin:0 auto 30px;
+  }
+  .divider{
+    width:60px; height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    margin:0 auto 28px;
+  }
+  .home-btn{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--gold);
+    color:#1b120c;
+    text-decoration:none;
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:2.6px;
+    text-transform:uppercase;
+    padding:15px 32px;
+    border-radius:12px;
+    transition:background .25s, transform .25s;
+    box-shadow:0 10px 30px rgba(201,163,92,.25);
+  }
+  .home-btn:hover{background:var(--gold-soft); transform:translateY(-2px)}
+
+  .footnote{
+    margin-top:34px;
+    font-size:12px;
+    color:var(--muted);
+    letter-spacing:.4px;
+  }
+  .footnote span{color:var(--gold); opacity:.7; margin:0 8px}
+
+  @media(max-width:480px){
+    .cup{width:96px; height:120px}
+    .cup-body{height:96px}
+    .code{letter-spacing:-2px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .cup, .bg-glow{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<div class="wrap">
+  <div class="cup">
+    <div class="cup-body">
+      <div class="cup-fill"></div>
+    </div>
+    <div class="cup-lid"></div>
+  </div>
+
+  <div class="kicker">Ошибка 404</div>
+  <div class="code">404</div>
+  <h1>Эта страница <em>испарилась</em>,<br>как пар над кофе</h1>
+  <div class="divider"></div>
+  <p class="sub">Кажется, такой страницы здесь нет. Возможно, вы ошиблись адресом или её уже убрали из меню.</p>
+
+  <a class="home-btn" href="/">← Вернуться к меню</a>
+
+  <div class="footnote">
+    Кофеварка <span>☕</span> Павловский тракт, 251в
+  </div>
+</div>
+
+</body>
+</html>
