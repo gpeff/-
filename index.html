@@ -1278,5 +1278,11 @@ renderPhone();
 renderStaff();
 renderSchedule();
 </script>
+<script>
+  // Локальная эмуляция 404: если в адресе есть ?404 — показать страницу 404
+  if(location.search.includes('404')){
+    location.replace('404.html');
+  }
+</script>
 </body>
 </html>
